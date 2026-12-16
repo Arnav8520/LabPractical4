@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model & Units</title>
+    <style>
+        /* Root font size = 16px (baseline for rem) */
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #eef2f6;
+            margin: 20px;
+        }
+
+        /* Demonstrating CSS Box Model: Content -> Padding -> Border -> Margin */
+        .box-model-demo {
+            width: 80%; /* Relative to parent width */
+            max-width: 700px;
+            background-color: #ffffff;
+            padding: 24px;            /* Inner spacing */
+            border: 4px solid #2563eb; /* Visible border */
+            margin: 20px auto;        /* Outer spacing */
+            box-sizing: border-box;
+        }
+
+        .box-model-demo h2 {
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1d4ed8;
+            border-bottom: 2px dashed #93c5fd;
+            padding-bottom: 8px;
+        }
+
+        /* Units Comparison */
+        .unit-px {
+            font-size: 18px; /* Fixed pixel size */
+            background-color: #fef3c7;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .unit-rem {
+            font-size: 1.25rem; /* 1.25 * 16px (root) = 20px */
+            background-color: #dcfce7;
+            padding: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .parent-container {
+            font-size: 20px;
+            background-color: #e0e7ff;
+            padding: 12px;
+        }
+
+        .unit-em {
+            font-size: 1.2em; /* 1.2 * 20px (parent) = 24px */
+            padding: 0.5em;   /* 0.5 * 24px (own font-size) = 12px */
+            background-color: #c7d2fe;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box-model-demo">
+        <h2>CSS Box Model &amp; Units</h2>
+        <p class="unit-px"><strong>px unit:</strong> Fixed at 18px regardless of parent or root settings.</p>
+        <p class="unit-rem"><strong>rem unit:</strong> 1.25rem scales strictly relative to the root <code>&lt;html&gt;</code> font size (20px).</p>
+
+        <div class="parent-container">
+            Parent container (font-size: 20px)
+            <div class="unit-em">
+                <strong>em unit:</strong> 1.2em scales relative to its parent container (24px).
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
